@@ -46,6 +46,11 @@ button{font:inherit;cursor:pointer}
 .progress span{display:block;height:100%;background:var(--sage);width:0;transition:.3s}
 .content{display:none}.content.active{display:block}
 .back{border:0;background:transparent;color:var(--terracotta);font-weight:750;padding:5px 0;margin-bottom:12px}
+.page-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 8px;padding:14px 0;border-top:1px solid var(--line)}
+.page-nav button{border:1px solid var(--line);background:#fff;color:var(--brown);border-radius:11px;padding:11px 16px;font-weight:750;min-width:125px}
+.page-nav button.next{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+@media(max-width:560px){.page-nav button{min-width:0;flex:1;padding:10px 8px}}
+
 .lesson-head{background:linear-gradient(110deg,var(--brown),var(--terracotta));color:white;padding:24px;border-radius:18px;margin-bottom:16px}
 .lesson-head h2{font-family:Georgia,serif;font-size:27px;margin:5px 0}
 .lesson-head p{color:#F4E5DE;margin:0;line-height:1.55}
@@ -118,7 +123,7 @@ select.answer-select,input.answer-input{width:100%;padding:11px;border:1px solid
   <label for="visitorName">Ngaran lengkep</label>
   <input id="visitorName" type="text" maxlength="100" required placeholder="Tulis ngaran">
   <label for="visitorOrigin">Asal</label>
-  <select id="visitorOrigin" required><option value="">Pilih asal</option><option>Siswa</option><option>Guru</option><option>Umum</option></select>
+  <select id="visitorOrigin" required><option value="">Pilih asal</option><option>Murid</option><option>Guru</option><option>Umum</option></select>
   <button class="primary" type="submit">Mimitian Diajar →</button>
  </form>
 </div>
@@ -154,7 +159,7 @@ select.answer-select,input.answer-input{width:100%;padding:11px;border:1px solid
 
 <section id="pangwanoh" class="content">
   <button class="back" onclick="openPage('home')">← Beranda</button>
-  <div class="lesson-head"><span class="eyebrow">BAGÉAN 01</span><h2>Pangwanoh</h2><p>Ngawanohkeun arah jeung tujuan pangajaran sisindiran.</p></div>
+  <div class="lesson-head"><span class="eyebrow">KACA 01</span><h2>Pangwanoh</h2><p>Ngawanohkeun arah jeung tujuan pangajaran sisindiran.</p></div>
   <div class="panel">
    <h3>Capaian Pembelajaran (CP)</h3>
    <p>Dina pangajaran sisindiran, murid dipiharep mampuh maham informasi jeung eusi karya sastra Sunda, nganalisis wangun katut unsur basa dina sisindiran, nepikeun pamadegan sacara lisan, sarta ngébréhkeun gagasan dina wangun sisindiran anu merenah tur kréatif.</p>
@@ -180,26 +185,26 @@ select.answer-select,input.answer-input{width:100%;padding:11px;border:1px solid
    <div class="note"><b>Alur 3 · Nganalisis rupa jeung eusi</b><br>Murid ngabédakeun paparikan, rarakitan, jeung wawangsalan, laju nangtukeun watek jeung amanatna.</div>
    <div class="note"><b>Alur 4 · Nyieun sisindiran</b><br>Murid nyusun sisindiran basajan dumasar kana téma, wangun, jeung watek anu geus ditangtukeun.</div>
   </div>
-  <div class="panel"><button class="primary" onclick="complete('pangwanoh');openPage('materi')">Mimitian ngulik matéri →</button></div>
- </section>
+ <nav class="page-nav" aria-label="Navigasi pangajaran"><button type="button" onclick="openPage('home')">← Saméméhna</button><button type="button" class="next" onclick="openPage('materi')">Saterusna →</button></nav>
+</section>
 
 <section id="materi" class="content">
   <button class="back" onclick="openPage('home')">← Beranda</button>
-  <div class="lesson-head"><span class="eyebrow">BAGÉAN 02</span><h2>Materi</h2><p>Ngulik wawasan jeung unsur anu ngawangun sisindiran.</p></div>
+  <div class="lesson-head"><span class="eyebrow">KACA 02</span><h2>Materi</h2><p>Ngulik wawasan jeung unsur anu ngawangun sisindiran.</p></div>
   <div id="flowingMaterials" class="flowing-materials"></div>
-  <div class="panel"><button class="primary" onclick="complete('materi');openPage('rupa')">Teruskeun kana rupa jeung eusi →</button></div>
- </section>
+ <nav class="page-nav" aria-label="Navigasi pangajaran"><button type="button" onclick="openPage('pangwanoh')">← Saméméhna</button><button type="button" class="next" onclick="openPage('rupa')">Saterusna →</button></nav>
+</section>
 
 <section id="rupa" class="content">
   <button class="back" onclick="openPage('home')">← Beranda</button>
-  <div class="lesson-head"><span class="eyebrow">BAGÉAN 03</span><h2>Rupa jeung Eusi Sisindiran</h2></div>
+  <div class="lesson-head"><span class="eyebrow">KACA 03</span><h2>Rupa jeung Eusi Sisindiran</h2></div>
   <div id="flowingRupa" class="flowing-materials"></div>
-  <div class="panel"><button class="primary" onclick="complete('rupa');openPage('evaluasi')">Geus ngulik, teruskeun kana evaluasi →</button></div>
- </section>
+ <nav class="page-nav" aria-label="Navigasi pangajaran"><button type="button" onclick="openPage('materi')">← Saméméhna</button><button type="button" class="next" onclick="openPage('evaluasi')">Saterusna →</button></nav>
+</section>
 
  <section id="evaluasi" class="content">
   <button class="back" onclick="openPage('home')">← Beranda</button>
-  <div class="lesson-head"><span class="eyebrow">BAGÉAN 04</span><h2>Evaluasi</h2><p>Uji pamahaman ngaliwatan soal pilihan ganda, benar-salah, jeung uraian.</p></div>
+  <div class="lesson-head"><span class="eyebrow">KACA 04</span><h2>Evaluasi</h2><p>Uji pamahaman ngaliwatan soal pilihan ganda, benar-salah, jeung uraian.</p></div>
   <div class="panel">
    <h3>Menu Evaluasi</h3>
    <div class="control-row">
@@ -230,7 +235,8 @@ select.answer-select,input.answer-input{width:100%;padding:11px;border:1px solid
    <div id="evaluationNotice" class="feedback" hidden></div>
   </div>
   <div class="panel" id="evaluationResult" hidden></div>
- </section>
+ <nav class="page-nav" aria-label="Navigasi pangajaran"><button type="button" onclick="openPage('rupa')">← Saméméhna</button><button type="button" class="next" onclick="openPage('home')">Saterusna · Beranda →</button></nav>
+</section>
 
 <footer class="footer">MPI SISINDIRAN · IRMAL SUNDA · KELAS VIII SMP</footer>
 </main>
@@ -272,8 +278,12 @@ state.done=[...new Set(state.done)];
 function save(){try{localStorage.setItem('mpiSisindiranKelas8',JSON.stringify(state))}catch(e){}updateStats();sendToSheet('update')}
 function complete(id){if(!state.done.includes(id))state.done.push(id);save()}
 function openPage(id){
+ const validPages=['home','pangwanoh','materi','rupa','evaluasi'];
+ if(!validPages.includes(id))id='home';
  document.querySelectorAll('.content').forEach(x=>x.classList.remove('active'));
  $(id).classList.add('active');
+ // Simpen kaca anu keur dibuka sangkan sanggeus refresh tetep dina kaca anu sarua.
+ try{localStorage.setItem('mpiSisindiranHalamanAktif',id)}catch(e){}
  window.scrollTo({top:0,behavior:'smooth'});
  // Kaca 01, 02, jeung 03 otomatis kacatet nalika dibuka ku murid.
  if(sections.includes(id))complete(id);
@@ -726,8 +736,35 @@ function resetEvaluation(){
  alert('Hasil evaluasi geus direset.');
 }
 
-$('visitorForm').addEventListener('submit',e=>{e.preventDefault();const name=$('visitorName').value.trim(),origin=$('visitorOrigin').value;if(!name||!origin)return;try{localStorage.setItem('mpiSisindiranNama',name);localStorage.setItem('mpiSisindiranAsal',origin)}catch(e){}sendToSheet('visitor');$('visitorGate').style.display='none'});
-try{$('visitorName').value=localStorage.getItem('mpiSisindiranNama')||'';$('visitorOrigin').value=localStorage.getItem('mpiSisindiranAsal')||''}catch(e){}
+$('visitorForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('visitorName').value.trim(),origin=$('visitorOrigin').value;
+ if(!name||!origin)return;
+ try{
+  localStorage.setItem('mpiSisindiranNama',name);
+  localStorage.setItem('mpiSisindiranAsal',origin);
+  localStorage.setItem('mpiSisindiranHalamanAktif','home');
+ }catch(e){}
+ sendToSheet('visitor');
+ $('visitorGate').style.display='none';
+ openPage('home');
+});
+
+// Mun geus kungsi ngeusian idéntitas, ulah mintonkeun deui kaca login nalika refresh.
+let savedName='',savedOrigin='',savedPage='home';
+try{
+ savedName=localStorage.getItem('mpiSisindiranNama')||'';
+ savedOrigin=localStorage.getItem('mpiSisindiranAsal')||'';
+ savedPage=localStorage.getItem('mpiSisindiranHalamanAktif')||'home';
+}catch(e){}
+$('visitorName').value=savedName;
+$('visitorOrigin').value=savedOrigin;
+if(savedName&&savedOrigin){
+ $('visitorGate').style.display='none';
+ openPage(['home','pangwanoh','materi','rupa','evaluasi'].includes(savedPage)?savedPage:'home');
+}else{
+ $('visitorGate').style.display='grid';
+}
 updateStats();
 </script>
 </body>
